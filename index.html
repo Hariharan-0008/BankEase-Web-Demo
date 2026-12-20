@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="BankEase — an interactive banking management system frontend demonstration.">
+  <title>BankEase — Private Banking, Reimagined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="BankEase dashboard">
+        <span class="brand-mark">B<span>e</span></span>
+        <span class="brand-name">BankEase<small>MANAGEMENT SYSTEM</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link" data-view="accounts"><span class="nav-icon">◫</span>All accounts</button>
+        <button class="nav-link" data-view="create"><span class="nav-icon">＋</span>Create account</button>
+        <div class="nav-caption nav-spaced">TRANSACTIONS</div>
+        <button class="nav-link" data-view="deposit"><span class="nav-icon">↙</span>Deposit money</button>
+        <button class="nav-link" data-view="withdraw"><span class="nav-icon">↗</span>Withdraw money</button>
+        <button class="nav-link" data-view="transfer"><span class="nav-icon">⇄</span>Transfer money</button>
+        <button class="nav-link" data-view="history"><span class="nav-icon">≡</span>Transaction history</button>
+        <div class="nav-caption nav-spaced">INSIGHTS</div>
+        <button class="nav-link" data-view="analytics"><span class="nav-icon">▥</span>Analytics</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-chip"><span class="status-dot"></span><div><strong>Demo environment</strong><small>Simulated transactions only</small></div></div>
+        <button class="nav-link reset-link" id="resetData"><span class="nav-icon">↻</span>Reset demo data</button>
+        <div class="sidebar-foot">BANKEASE WEB DEMO <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button><div><div class="eyebrow" id="pageEyebrow">OVERVIEW</div><h1 id="pageTitle">Dashboard</h1></div></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><span class="avatar">H</span><div class="profile-label"><strong>Administrator</strong><small>Demo workspace</small></div></div>
+      </header>
+
+      <section class="view active-view" id="view-dashboard">
+        <div class="welcome-row"><div><h2>Good to see you.</h2><p>Here’s what’s happening across your demo accounts.</p></div><button class="btn btn-primary" data-go="create">＋ Create account</button></div>
+        <div class="stats-grid" id="dashboardStats"></div>
+        <div class="dashboard-grid">
+          <section class="panel activity-panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Your latest account movements</p></div><button class="text-button" data-go="history">View all <span>→</span></button></div><div id="recentTransactions"></div></section>
+          <section class="panel account-overview"><div class="panel-heading"><div><h3>Account overview</h3><p>Distribution by account type</p></div><span class="subtle-tag">LIVE DATA</span></div><div id="accountOverview"></div></section>
+        </div>
+        <section class="panel monthly-panel"><div class="panel-heading"><div><h3>Monthly movement</h3><p>Deposits and withdrawals across your demo workspace</p></div><span class="legend"><i class="legend-deposit"></i>Deposits <i class="legend-withdraw"></i>Withdrawals</span></div><div class="chart-wrap"><canvas id="dashboardChart" aria-label="Monthly deposits and withdrawals chart"></canvas></div></section>
+      </section>
+
+      <section class="view" id="view-accounts">
+        <div class="section-intro"><div><h2>All accounts</h2><p>Browse and manage every account in this demo workspace.</p></div><button class="btn btn-primary" data-go="create">＋ New account</button></div>
+        <section class="panel"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="accountSearch" type="search" placeholder="Search name or account number" aria-label="Search accounts"></label><select id="accountFilter" aria-label="Filter account type"><option value="all">All account types</option><option value="Savings">Savings</option><option value="Current">Current</option></select></div><div id="accountsTable" class="table-wrap"></div></section>
+      </section>
+
+      <section class="view" id="view-create">
+        <div class="section-intro"><div><h2>Create an account</h2><p>Set up a new simulated customer account.</p></div></div>
+        <div class="form-layout"><section class="panel form-panel"><div class="form-heading"><span class="form-icon">＋</span><div><h3>Account information</h3><p>Fields marked with * are required.</p></div></div><form id="createForm" novalidate><div class="field"><label for="holderName">Account holder name <b>*</b></label><input id="holderName" name="holderName" placeholder="e.g. Alex Morgan" autocomplete="off" required><small class="field-help">Enter the customer’s name (letters, spaces, apostrophes and hyphens).</small></div><div class="field"><label for="accountType">Account type <b>*</b></label><select id="accountType" required><option value="Savings">Savings account</option><option value="Current">Current account</option></select></div><div class="field"><label for="initialDeposit">Initial deposit <b>*</b></label><div class="money-input"><span>₹</span><input id="initialDeposit" type="number" min="0" step="0.01" value="1000" required></div><small class="field-help">Savings: minimum ₹500 · Current: minimum ₹1,000.</small></div><div class="form-actions"><button class="btn btn-primary" type="submit">Create account <span>→</span></button><button class="btn btn-quiet" type="reset">Clear fields</button></div></form></section><aside class="info-card"><span class="info-symbol">✳</span><h3>A simpler way to manage money.</h3><p>Each account receives a unique demo account number. You can then explore deposits, withdrawals, transfers and account activity.</p><div class="info-rule"></div><div class="info-line"><span>Account numbers</span><strong>Auto-generated</strong></div><div class="info-line"><span>Storage</span><strong>This browser</strong></div><div class="info-line"><span>Currency</span><strong>INR · ₹</strong></div></aside></div>
+      </section>
+
+      <section class="view" id="view-deposit"><div class="section-intro"><div><h2>Deposit money</h2><p>Add funds to an existing demo account.</p></div></div><div class="form-layout"><section class="panel form-panel"><div class="form-heading"><span class="form-icon positive">↙</span><div><h3>Deposit details</h3><p>Balance updates immediately after confirmation.</p></div></div><form id="depositForm" novalidate><div class="field"><label for="depositAccount">Account number <b>*</b></label><input id="depositAccount" placeholder="Enter account number" required></div><div class="field"><label for="depositAmount">Amount <b>*</b></label><div class="money-input"><span>₹</span><input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div><div class="account-hint" id="depositHint"></div><div class="form-actions"><button class="btn btn-primary" type="submit">Confirm deposit <span>→</span></button></div></form></section><aside class="info-card"><span class="info-symbol">↙</span><h3>Deposit securely in the demo.</h3><p>Enter an existing account number and a positive amount. This operation is simulated and does not move real funds.</p></aside></div></section>
+
+      <section class="view" id="view-withdraw"><div class="section-intro"><div><h2>Withdraw money</h2><p>Withdraw available funds from a demo account.</p></div></div><div class="form-layout"><section class="panel form-panel"><div class="form-heading"><span class="form-icon negative">↗</span><div><h3>Withdrawal details</h3><p>Withdrawals cannot exceed the available balance.</p></div></div><form id="withdrawForm" novalidate><div class="field"><label for="withdrawAccount">Account number <b>*</b></label><input id="withdrawAccount" placeholder="Enter account number" required></div><div class="field"><label for="withdrawAmount">Amount <b>*</b></label><div class="money-input"><span>₹</span><input id="withdrawAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div><div class="account-hint" id="withdrawHint"></div><div class="form-actions"><button class="btn btn-primary" type="submit">Confirm withdrawal <span>→</span></button></div></form></section><aside class="info-card"><span class="info-symbol">↗</span><h3>Keep balances in check.</h3><p>The demo validates the account and available balance before applying a withdrawal.</p></aside></div></section>
+
+      <section class="view" id="view-transfer"><div class="section-intro"><div><h2>Transfer money</h2><p>Move simulated funds between two existing accounts.</p></div></div><div class="form-layout"><section class="panel form-panel"><div class="form-heading"><span class="form-icon transfer">⇄</span><div><h3>Transfer details</h3><p>Both account balances update together.</p></div></div><form id="transferForm" novalidate><div class="field"><label for="senderAccount">From account <b>*</b></label><input id="senderAccount" placeholder="Sender account number" required></div><div class="field"><label for="receiverAccount">To account <b>*</b></label><input id="receiverAccount" placeholder="Receiver account number" required></div><div class="field"><label for="transferAmount">Amount <b>*</b></label><div class="money-input"><span>₹</span><input id="transferAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div><div class="form-actions"><button class="btn btn-primary" type="submit">Review and transfer <span>→</span></button></div></form></section><aside class="info-card"><span class="info-symbol">⇄</span><h3>Transfers made clear.</h3><p>Transfers are recorded on both accounts: a debit on the sender and a credit on the receiver. Failed transfers leave both balances unchanged.</p></aside></div></section>
+
+      <section class="view" id="view-history"><div class="section-intro"><div><h2>Transaction history</h2><p>A complete activity log across all demo accounts.</p></div><span class="subtle-tag" id="transactionCount">0 RECORDS</span></div><section class="panel"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="transactionSearch" type="search" placeholder="Search ID, account or customer" aria-label="Search transactions"></label><select id="transactionFilter" aria-label="Filter transaction type"><option value="all">All transactions</option><option value="Deposit">Deposits</option><option value="Withdrawal">Withdrawals</option><option value="Transfer sent">Transfers sent</option><option value="Transfer received">Transfers received</option></select></div><div id="transactionsTable" class="table-wrap"></div></section></section>
+
+      <section class="view" id="view-analytics"><div class="section-intro"><div><h2>Analytics</h2><p>Understand how activity is moving across your demo accounts.</p></div><span class="subtle-tag">BASED ON DEMO DATA</span></div><div class="stats-grid analytics-stats" id="analyticsStats"></div><div class="analytics-grid"><section class="panel"><div class="panel-heading"><div><h3>Transaction activity</h3><p>Deposits and withdrawals by month</p></div></div><div class="chart-wrap large-chart"><canvas id="analyticsChart" aria-label="Transaction activity chart"></canvas></div></section><section class="panel"><div class="panel-heading"><div><h3>Account distribution</h3><p>Share by account type</p></div></div><div class="chart-wrap donut-wrap"><canvas id="distributionChart" aria-label="Account distribution chart"></canvas></div><div id="distributionLegend" class="distribution-legend"></div></section></div></section>
+
+      <section class="view" id="view-account-detail"><div class="section-intro"><div><button class="back-button" data-go="accounts">← Back to accounts</button><h2 id="detailTitle">Account details</h2><p>Account profile and complete transaction history.</p></div></div><div id="accountDetailContent"></div></section>
+      <footer class="app-footer"><span>© <span id="yearNow"></span> BankEase · Web demonstration</span><span>All balances and transactions are simulated.</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><span class="modal-mark">!</span><h3 id="modalTitle">Confirm action</h3><p id="modalMessage">Are you sure?</p><div class="modal-actions"><button class="btn btn-quiet" id="modalCancel">Cancel</button><button class="btn btn-danger" id="modalConfirm">Confirm</button></div></div></div>
+</body>
+</html>
